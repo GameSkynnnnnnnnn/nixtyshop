@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NixtyShop — Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+</head>
+<body data-page="admin">
+  <main class="admin-wrap">
+    <header class="admin-header">
+      <h1 class="site-title">NixtyShop — Admin</h1>
+      <div class="admin-actions">
+        <button id="btnOpenAuth" class="btn">Connexion / Créer compte</button>
+        <button id="btnReturn" class="btn ghost" style="display:none">Retour au site</button>
+      </div>
+    </header>
+
+    <section class="admin-area">
+      <div class="add-form">
+        <input id="p-title" placeholder="Titre" />
+        <input id="p-price" placeholder="Prix" />
+        <select id="p-category"></select>
+        <input id="p-img-url" placeholder="URL image (optionnel)" />
+        <input id="p-file" type="file" accept="image/*" />
+        <input id="p-link" placeholder="Lien d'achat (obligatoire)" />
+        <button id="addBtn" class="btn">Ajouter</button>
+      </div>
+
+      <div id="grid" class="grid"></div>
+      <div id="adminList" class="admin-list"></div>
+    </section>
+  </main>
+
+  <!-- Auth / Admin modal -->
+  <div id="overlay" class="overlay" aria-hidden="true">
+    <div class="modal">
+      <div id="authBox">
+        <h2>Connexion Admin</h2>
+        <div class="admin-grid">
+          <input id="adminUser" placeholder="Pseudo admin" />
+          <input id="adminPass" type="password" placeholder="Mot de passe" />
+        </div>
+        <div class="modal-actions">
+          <button id="closeAuth" class="btn ghost">Fermer</button>
+          <button id="registerAdmin" class="btn">Créer / Changer compte</button>
+          <button id="loginAdmin" class="btn primary">Se connecter</button>
+        </div>
+      </div>
+
+      <div id="panel" style="display:none">
+        <h2>Tableau de bord</h2>
+        <div class="panel-controls">
+          <div>Catégories: <span id="catList"></span></div>
+          <input id="newCat" placeholder="Nouvelle catégorie" />
+          <button id="addCat" class="btn">Ajouter</button>
+          <button id="exportJSON" class="btn">Exporter JSON</button>
+          <button id="importJSON" class="btn">Importer JSON</button>
+          <input id="importFile" type="file" accept="application/json" style="display:none" />
+        </div>
+        <div id="adminListPanel" class="admin-list-panel"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+          <button id="logout" class="btn ghost">Déconnexion</button>
+          <button id="closePanel" class="btn ghost">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cropModal" class="overlay" style="display:none">
+    <div class="modal">
+      <h3>Rogner l'image</h3>
+      <div><img id="cropImage" style="max-width:100%;max-height:60vh"></div>
+      <div style="margin-top:10px;text-align:right">
+        <button id="cropCancel" class="btn ghost">Annuler</button>
+        <button id="cropSave" class="btn">Rogner & Utiliser</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

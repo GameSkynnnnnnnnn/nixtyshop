@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NixtyShop — Boutique</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="index">
+  <main class="public-wrap">
+    <header class="public-header">
+      <h1 class="site-title">NixtyShop</h1>
+      <div class="hint">Boutique - offres & abonnements</div>
+    </header>
+
+    <section class="products-area">
+      <div class="controls-row">
+        <select id="filterCategory"><option value="">Toutes catégories</option></select>
+        <input id="search" placeholder="Rechercher..." />
+      </div>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="empty">Aucun article.</div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
